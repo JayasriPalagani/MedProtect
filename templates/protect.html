@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MEDPROTECT | Protect Medical Image</title>
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f5f9fc;
+        color: #172b4d;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    .navbar {
+        height: 72px;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 7%;
+        border-bottom: 1px solid #e6edf3;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 22px;
+        font-weight: 700;
+        color: #1261a0;
+    }
+
+    .logo-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #1261a0, #1ca7a8);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 30px;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #536579;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .nav-links a:hover {
+        color: #1261a0;
+    }
+
+    /* ================= PAGE ================= */
+
+    .page {
+        padding: 50px 7%;
+    }
+
+    .heading {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .heading .badge {
+        display: inline-block;
+        padding: 7px 15px;
+        border-radius: 30px;
+        background: #e5f5f5;
+        color: #127c7c;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .heading h1 {
+        font-size: 38px;
+        color: #183b56;
+        margin-bottom: 10px;
+    }
+
+    .heading p {
+        color: #71869a;
+        font-size: 16px;
+    }
+
+    /* ================= MAIN CARD ================= */
+
+    .main-card {
+        max-width: 1000px;
+        margin: auto;
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 12px 40px rgba(30, 70, 100, 0.10);
+        border: 1px solid #e5edf4;
+        padding: 35px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    /* ================= IMAGE UPLOAD ================= */
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+        color: #183b56;
+    }
+
+    .section-title i {
+        color: #1261a0;
+    }
+
+    .upload-box {
+        border: 2px dashed #b9cedd;
+        border-radius: 14px;
+        min-height: 280px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 25px;
+        background: #f9fcfe;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+    .upload-box:hover {
+        border-color: #1261a0;
+        background: #f2f9fd;
+    }
+
+    .upload-content i {
+        font-size: 50px;
+        color: #1261a0;
+        margin-bottom: 18px;
+    }
+
+    .upload-content h3 {
+        color: #40566b;
+        margin-bottom: 8px;
+    }
+
+    .upload-content p {
+        color: #8193a3;
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    .choose-btn {
+        display: inline-block;
+        padding: 10px 18px;
+        background: #1261a0;
+        color: white;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    #image {
+        display: none;
+    }
+
+    #file-name {
+        margin-top: 15px;
+        color: #127c7c;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    /* ================= PATIENT FORM ================= */
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #40566b;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-wrapper i {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #7890a3;
+    }
+
+    .input-wrapper input {
+        width: 100%;
+        padding: 13px 15px 13px 42px;
+        border: 1px solid #d4e0e8;
+        border-radius: 8px;
+        outline: none;
+        font-size: 15px;
+        color: #334e68;
+        transition: 0.3s;
+    }
+
+    .input-wrapper input:focus {
+        border-color: #1261a0;
+        box-shadow: 0 0 0 3px rgba(18, 97, 160, 0.08);
+    }
+
+    /* ================= SECURITY NOTE ================= */
+
+    .security-note {
+        margin-top: 25px;
+        padding: 15px;
+        background: #eef8f8;
+        border-radius: 9px;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .security-note i {
+        color: #127c7c;
+        margin-top: 2px;
+    }
+
+    .security-note p {
+        font-size: 13px;
+        line-height: 1.5;
+        color: #587080;
+    }
+
+    /* ================= BUTTON ================= */
+
+    .generate-btn {
+        width: 100%;
+        margin-top: 25px;
+        padding: 15px;
+        border: none;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #1261a0, #167e9d);
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .generate-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(18, 97, 160, 0.22);
+    }
+
+    .back {
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    .back a {
+        color: #1261a0;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 800px) {
+
+        .grid {
+            grid-template-columns: 1fr;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .page {
+            padding: 30px 5%;
+        }
+
+        .main-card {
+            padding: 25px;
+        }
+
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+```
+<div class="logo">
+
+    <div class="logo-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+    </div>
+
+    MEDPROTECT
+
+</div>
+
+
+<div class="nav-links">
+
+    <a href="/">Home</a>
+
+    <a href="/protect">Protect Image</a>
+
+    <a href="/verify">Verify & Extract</a>
+
+</div>
+```
+
+</nav>
+
+<!-- ================= PAGE ================= -->
+
+<div class="page">
+
+```
+<div class="heading">
+
+    <div class="badge">
+        <i class="fa-solid fa-lock"></i>
+        Secure Medical Data
+    </div>
+
+    <h1>Protect Medical Image</h1>
+
+    <p>
+        Securely embed patient information into a medical image
+        using steganography.
+    </p>
+
+</div>
+
+
+<!-- ================= MAIN CARD ================= -->
+
+<div class="main-card">
+
+
+    <form action="/create-stego"
+          method="POST"
+          enctype="multipart/form-data">
+
+
+        <div class="grid">
+
+
+            <!-- ================= IMAGE ================= -->
+
+            <div>
+
+                <div class="section-title">
+
+                    <i class="fa-solid fa-image"></i>
+
+                    <h2>Medical Image</h2>
+
+                </div>
+
+
+                <label for="image"
+                       class="upload-box">
+
+                    <div class="upload-content">
+
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                        <h3>Upload Medical Image</h3>
+
+                        <p>
+                            PNG, JPG, JPEG or other supported image
+                        </p>
+
+                        <span class="choose-btn">
+                            Choose Image
+                        </span>
+
+                        <div id="file-name">
+                            No image selected
+                        </div>
+
+                    </div>
+
+                </label>
+
+
+                <input type="file"
+                       id="image"
+                       name="image"
+                       accept="image/*"
+                       required>
+
+
+                <div class="security-note">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <p>
+                        Your medical image is processed locally by
+                        the application and used to generate the
+                        protected stego image.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= PATIENT DATA ================= -->
+
+            <div>
+
+                <div class="section-title">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                    <h2>Patient Information</h2>
+
+                </div>
+
+
+                <!-- Patient ID -->
+
+                <div class="form-group">
+
+                    <label for="patient_id">
+                        Patient ID
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-id-card"></i>
+
+                        <input
+                            type="text"
+                            id="patient_id"
+                            name="patient_id"
+                            placeholder="Enter patient ID"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Name -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Patient Name
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter patient name"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Diagnosis -->
+
+                <div class="form-group">
+
+                    <label for="diagnosis">
+                        Diagnosis
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-notes-medical"></i>
+
+                        <input
+                            type="text"
+                            id="diagnosis"
+                            name="diagnosis"
+                            placeholder="Enter diagnosis"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit"
+                        class="generate-btn">
+
+                    <i class="fa-solid fa-lock"></i>
+                    Generate Secure Stego Image
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+    </form>
+
+</div>
+
+
+<div class="back">
+
+    <a href="/">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
+    </a>
+
+</div>
+```
+
+</div>
+
+<!-- ================= FILE NAME SCRIPT ================= -->
+
+<script>
+
+    const imageInput = document.getElementById("image");
+    const fileName = document.getElementById("file-name");
+
+    imageInput.addEventListener("change", function () {
+
+        if (this.files.length > 0) {
+
+            fileName.textContent =
+                "Selected: " + this.files[0].name;
+
+        } else {
+
+            fileName.textContent =
+                "No image selected";
+
+        }
+
+    });
+
+</script>
+
+</body>
+
+</html>

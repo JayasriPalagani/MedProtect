@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Patient Details</title>
+</head>
+
+<body>
+
+<h1>Image Verified Successfully</h1>
+
+<h2>Patient Details</h2>
+
+<p>
+    <b>Patient ID:</b>
+    {{ patient.patient_id }}
+</p>
+
+<p>
+    <b>Name:</b>
+    {{ patient.name }}
+</p>
+
+<p>
+    <b>Diagnosis:</b>
+    {{ patient.diagnosis }}
+</p>
+
+<h2>Uploaded Stego Image</h2>
+
+<img src="/uploads/{{ filename }}"
+     width="500">
+
+<br><br>
+
+<a href="/">
+    Back to Home
+</a>
+
+</body>
+
+</html>

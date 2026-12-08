@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>MEDPROTECT | Medical Image Security</title>
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f5f9fc;
+        color: #172b4d;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    .navbar {
+        height: 72px;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 7%;
+        border-bottom: 1px solid #e6edf3;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 22px;
+        font-weight: 700;
+        color: #1261a0;
+    }
+
+    .logo-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #1261a0, #1ca7a8);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #536579;
+        font-size: 15px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+        color: #1261a0;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero {
+        min-height: 570px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+        padding: 70px 8%;
+        background:
+            radial-gradient(circle at 85% 30%, #dff7f6 0, transparent 30%),
+            radial-gradient(circle at 15% 70%, #e5f1ff 0, transparent 30%),
+            #f7fbfd;
+    }
+
+    .hero-content {
+        max-width: 620px;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 8px 15px;
+        background: #e6f5f5;
+        color: #127c7c;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 22px;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+        line-height: 1.12;
+        margin-bottom: 20px;
+        color: #102a43;
+    }
+
+    .hero h1 span {
+        color: #1261a0;
+    }
+
+    .hero p {
+        font-size: 18px;
+        line-height: 1.7;
+        color: #60758a;
+        margin-bottom: 32px;
+        max-width: 570px;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        text-decoration: none;
+        padding: 14px 23px;
+        border-radius: 9px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: 0.3s;
+    }
+
+    .btn-primary {
+        background: #1261a0;
+        color: white;
+        box-shadow: 0 7px 18px rgba(18, 97, 160, 0.2);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        background: #0d4f87;
+    }
+
+    .btn-secondary {
+        background: white;
+        color: #1261a0;
+        border: 1px solid #cddce8;
+    }
+
+    .btn-secondary:hover {
+        transform: translateY(-2px);
+        border-color: #1261a0;
+    }
+
+    /* ================= SECURITY CARD ================= */
+
+    .hero-visual {
+        width: 410px;
+        min-width: 320px;
+    }
+
+    .security-card {
+        background: white;
+        border-radius: 22px;
+        padding: 30px;
+        box-shadow: 0 20px 50px rgba(34, 71, 101, 0.12);
+        border: 1px solid #e5edf4;
+    }
+
+    .shield {
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 22px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #e3f4ff, #e3faf8);
+        color: #1261a0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 42px;
+    }
+
+    .security-card h2 {
+        text-align: center;
+        margin-bottom: 8px;
+        color: #183b56;
+    }
+
+    .security-card > p {
+        text-align: center;
+        color: #71869a;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .security-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 13px;
+        border-radius: 10px;
+        background: #f7fafc;
+        margin-bottom: 10px;
+    }
+
+    .security-item i {
+        width: 35px;
+        height: 35px;
+        border-radius: 8px;
+        background: #e5f3f8;
+        color: #1261a0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .security-item span {
+        font-size: 14px;
+        font-weight: 600;
+        color: #40566b;
+    }
+
+    /* ================= FEATURES ================= */
+
+    .features {
+        padding: 70px 8%;
+        background: white;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+        font-size: 32px;
+        color: #183b56;
+        margin-bottom: 10px;
+    }
+
+    .section-title p {
+        color: #71869a;
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .feature-card {
+        padding: 30px;
+        background: #f8fbfd;
+        border: 1px solid #e7eef4;
+        border-radius: 15px;
+        transition: 0.3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(30, 70, 100, 0.08);
+    }
+
+    .feature-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        background: #e7f4fa;
+        color: #1261a0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+        color: #183b56;
+        margin-bottom: 10px;
+    }
+
+    .feature-card p {
+        color: #71869a;
+        line-height: 1.6;
+        font-size: 14px;
+    }
+
+    /* ================= HOW IT WORKS ================= */
+
+    .workflow {
+        padding: 70px 8%;
+        background: #f5f9fc;
+    }
+
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .step {
+        text-align: center;
+        position: relative;
+    }
+
+    .step-number {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        margin: 0 auto 15px;
+        background: #1261a0;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    .step h3 {
+        margin-bottom: 8px;
+        color: #183b56;
+    }
+
+    .step p {
+        color: #71869a;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer {
+        background: #102a43;
+        color: white;
+        padding: 30px 8%;
+        text-align: center;
+    }
+
+    footer p {
+        color: #b8c8d5;
+        font-size: 14px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 900px) {
+
+        .hero {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .hero p {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .buttons {
+            justify-content: center;
+        }
+
+        .feature-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .steps {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .nav-links {
+            display: none;
+        }
+    }
+
+    @media (max-width: 550px) {
+
+        .hero {
+            padding: 50px 6%;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+        }
+
+        .hero-visual {
+            width: 100%;
+        }
+
+        .steps {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+
+<nav class="navbar">
+
+```
+<div class="logo">
+
+    <div class="logo-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+    </div>
+
+    MEDPROTECT
+
+</div>
+
+<div class="nav-links">
+
+    <a href="/">Home</a>
+
+    <a href="/protect">Protect Image</a>
+
+    <a href="/verify">Verify & Extract</a>
+
+</div>
+```
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+```
+<div class="hero-content">
+
+    <div class="badge">
+        <i class="fa-solid fa-lock"></i>
+        Medical Data Security
+    </div>
+
+    <h1>
+        Secure Medical Images.<br>
+        <span>Protect Patient Data.</span>
+    </h1>
+
+    <p>
+        MEDPROTECT is a medical image security system that
+        uses steganography to securely embed sensitive
+        patient information inside medical images.
+    </p>
+
+    <div class="buttons">
+
+        <a href="/protect" class="btn btn-primary">
+            <i class="fa-solid fa-shield-halved"></i>
+            Protect Medical Image
+        </a>
+
+        <a href="/verify" class="btn btn-secondary">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Verify & Extract
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- SECURITY CARD -->
+
+<div class="hero-visual">
+
+    <div class="security-card">
+
+        <div class="shield">
+            <i class="fa-solid fa-user-shield"></i>
+        </div>
+
+        <h2>Protected Healthcare Data</h2>
+
+        <p>
+            Securely manage sensitive medical information.
+        </p>
+
+        <div class="security-item">
+
+            <i class="fa-solid fa-image"></i>
+
+            <span>Medical Image Protection</span>
+
+        </div>
+
+        <div class="security-item">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <span>Patient Data Security</span>
+
+        </div>
+
+        <div class="security-item">
+
+            <i class="fa-solid fa-fingerprint"></i>
+
+            <span>Data Authentication</span>
+
+        </div>
+
+        <div class="security-item">
+
+            <i class="fa-solid fa-shield-check"></i>
+
+            <span>Image Verification</span>
+
+        </div>
+
+    </div>
+
+</div>
+```
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+```
+<div class="section-title">
+
+    <h2>Why MEDPROTECT?</h2>
+
+    <p>
+        Designed to protect sensitive healthcare information.
+    </p>
+
+</div>
+
+
+<div class="feature-grid">
+
+    <div class="feature-card">
+
+        <div class="feature-icon">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <h3>Secure Data</h3>
+
+        <p>
+            Patient information can be securely embedded
+            within a medical image using steganography.
+        </p>
+
+    </div>
+
+
+    <div class="feature-card">
+
+        <div class="feature-icon">
+            <i class="fa-solid fa-image"></i>
+        </div>
+
+        <h3>Image Protection</h3>
+
+        <p>
+            Generate a protected stego image while
+            preserving the visual quality of the original image.
+        </p>
+
+    </div>
+
+
+    <div class="feature-card">
+
+        <div class="feature-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        <h3>Verification</h3>
+
+        <p>
+            Verify a protected image and attempt to extract
+            the hidden patient information.
+        </p>
+
+    </div>
+
+</div>
+```
+
+</section>
+
+<!-- ================= WORKFLOW ================= -->
+
+<section class="workflow">
+
+```
+<div class="section-title">
+
+    <h2>How MEDPROTECT Works</h2>
+
+    <p>
+        A simple workflow for securing medical information.
+    </p>
+
+</div>
+
+
+<div class="steps">
+
+    <div class="step">
+
+        <div class="step-number">1</div>
+
+        <h3>Upload</h3>
+
+        <p>
+            Upload a medical image.
+        </p>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="step-number">2</div>
+
+        <h3>Protect</h3>
+
+        <p>
+            Enter patient information and embed it securely.
+        </p>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="step-number">3</div>
+
+        <h3>Generate</h3>
+
+        <p>
+            Generate the protected stego image.
+        </p>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="step-number">4</div>
+
+        <h3>Verify</h3>
+
+        <p>
+            Verify the image and extract hidden information.
+        </p>
+
+    </div>
+
+</div>
+```
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+```
+<p>
+    © 2026 MEDPROTECT · Medical Image Security System
+</p>
+```
+
+</footer>
+
+</body>
+
+</html>

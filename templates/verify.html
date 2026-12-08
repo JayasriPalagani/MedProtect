@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>MEDPROTECT - Verify & Extract</title>
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #eef7ff, #f8fbff);
+        color: #1f2937;
+        min-height: 100vh;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+        height: 72px;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 7%;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #1261a0;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .logo i {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 28px;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #374151;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .nav-links a:hover {
+        color: #1261a0;
+    }
+
+    /* MAIN */
+
+    .main {
+        width: 90%;
+        max-width: 900px;
+        margin: 45px auto;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .badge {
+        display: inline-block;
+        background: #e4f2ff;
+        color: #1261a0;
+        padding: 8px 17px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .page-header h1 {
+        font-size: 36px;
+        color: #123b5d;
+        margin-bottom: 10px;
+    }
+
+    .page-header p {
+        color: #667085;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    /* CARD */
+
+    .verify-card {
+        background: white;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 10px 35px rgba(31, 78, 121, 0.10);
+        border: 1px solid #e4edf5;
+    }
+
+    .card-title {
+        text-align: center;
+        color: #123b5d;
+        font-size: 23px;
+        margin-bottom: 8px;
+    }
+
+    .card-description {
+        text-align: center;
+        color: #667085;
+        font-size: 14px;
+        margin-bottom: 28px;
+    }
+
+    /* UPLOAD */
+
+    .upload-box {
+        border: 2px dashed #b9d4e8;
+        background: #f7fbfe;
+        border-radius: 15px;
+        padding: 35px 20px;
+        text-align: center;
+    }
+
+    .upload-icon {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 15px;
+        border-radius: 50%;
+        background: #e5f2fc;
+        color: #1261a0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+    }
+
+    .upload-box h3 {
+        color: #123b5d;
+        margin-bottom: 8px;
+        font-size: 18px;
+    }
+
+    .upload-box p {
+        color: #667085;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    /* HIDE ORIGINAL FILE INPUT */
+
+    #stego_image {
+        display: none;
+    }
+
+    /* SINGLE CHOOSE BUTTON */
+
+    .choose-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: #1261a0;
+        color: white;
+        padding: 13px 24px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .choose-button:hover {
+        background: #0d4d80;
+        transform: translateY(-2px);
+    }
+
+    /* FILE NAME */
+
+    .file-name {
+        margin-top: 15px;
+        padding: 12px;
+        background: #f8fafc;
+        border-radius: 8px;
+        color: #475467;
+        font-size: 14px;
+        display: none;
+        word-break: break-word;
+    }
+
+    .file-name i {
+        color: #1261a0;
+        margin-right: 7px;
+    }
+
+    /* INFO */
+
+    .info-box {
+        margin-top: 25px;
+        background: #eff8ff;
+        border: 1px solid #cfe8fb;
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        gap: 13px;
+        align-items: flex-start;
+    }
+
+    .info-box i {
+        color: #1261a0;
+        font-size: 21px;
+    }
+
+    .info-box p {
+        color: #475467;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* STEPS */
+
+    .steps {
+        margin-top: 25px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .step {
+        background: #f8fafc;
+        border: 1px solid #e6edf3;
+        border-radius: 12px;
+        padding: 18px 12px;
+        text-align: center;
+    }
+
+    .step-number {
+        width: 35px;
+        height: 35px;
+        margin: 0 auto 10px;
+        border-radius: 50%;
+        background: #1261a0;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    .step h4 {
+        color: #123b5d;
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .step p {
+        color: #667085;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    /* BUTTONS */
+
+    .button-area {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 24px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+    }
+
+    .verify-button {
+        background: #1261a0;
+        color: white;
+    }
+
+    .verify-button:hover {
+        background: #0d4d80;
+    }
+
+    .back-button {
+        background: #eaf4fb;
+        color: #1261a0;
+    }
+
+    .back-button:hover {
+        background: #d9ebf8;
+    }
+
+    /* FOOTER */
+
+    footer {
+        background: #123b5d;
+        color: white;
+        text-align: center;
+        padding: 22px;
+        margin-top: 60px;
+    }
+
+    footer p {
+        font-size: 13px;
+        opacity: 0.9;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+
+        .navbar {
+            padding: 0 5%;
+        }
+
+        .nav-links {
+            gap: 12px;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+        }
+
+        .verify-card {
+            padding: 22px;
+        }
+
+        .steps {
+            grid-template-columns: 1fr;
+        }
+
+        .button-area {
+            flex-direction: column;
+        }
+
+        .button {
+            width: 100%;
+        }
+
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-shield-halved"></i>
+        MEDPROTECT
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="/protect">
+            <i class="fa-solid fa-lock"></i>
+            Protect
+        </a>
+
+        <a href="/verify">
+            <i class="fa-solid fa-file-shield"></i>
+            Verify
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <div class="page-header">
+
+        <div class="badge">
+
+            <i class="fa-solid fa-shield-check"></i>
+
+            SECURE VERIFICATION
+
+        </div>
+
+        <h1>
+            Verify & Extract Patient Data
+        </h1>
+
+        <p>
+            Upload a MEDPROTECT stego image to verify
+            its integrity and extract the embedded patient information.
+        </p>
+
+    </div>
+
+
+    <!-- CARD -->
+
+    <div class="verify-card">
+
+        <h2 class="card-title">
+
+            <i class="fa-solid fa-file-shield"></i>
+
+            Upload Stego Image
+
+        </h2>
+
+        <p class="card-description">
+
+            Select the stego image generated by MEDPROTECT.
+
+        </p>
+
+
+        <!-- FORM -->
+
+        <form
+            action="/extract"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <!-- UPLOAD BOX -->
+
+            <div class="upload-box">
+
+                <div class="upload-icon">
+
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                </div>
+
+                <h3>
+                    Select Your Stego Image
+                </h3>
+
+                <p>
+                    Supported formats: JPG, JPEG, PNG
+                </p>
+
+
+                <!-- ONE FILE INPUT -->
+
+                <input
+                    type="file"
+                    id="stego_image"
+                    name="stego_image"
+                    accept="image/*"
+                    required
+                >
+
+
+                <!-- ONE BUTTON -->
+
+                <label
+                    for="stego_image"
+                    class="choose-button"
+                >
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                    Choose Stego Image
+
+                </label>
+
+            </div>
+
+
+            <!-- FILE NAME -->
+
+            <div
+                class="file-name"
+                id="fileName"
+            >
+
+                <i class="fa-solid fa-file-image"></i>
+
+                <span id="selectedFile"></span>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="info-box">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <p>
+
+                    <strong>Important:</strong>
+                    Upload the generated
+                    <strong>stego image</strong>, not the original
+                    medical image.
+
+                    MEDPROTECT will verify the image and attempt
+                    to extract the embedded patient information.
+
+                </p>
+
+            </div>
+
+
+            <!-- STEPS -->
+
+            <div class="steps">
+
+                <div class="step">
+
+                    <div class="step-number">
+                        1
+                    </div>
+
+                    <h4>
+                        Upload
+                    </h4>
+
+                    <p>
+                        Select the generated stego image.
+                    </p>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-number">
+                        2
+                    </div>
+
+                    <h4>
+                        Verify
+                    </h4>
+
+                    <p>
+                        Check the hidden information.
+                    </p>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-number">
+                        3
+                    </div>
+
+                    <h4>
+                        Extract
+                    </h4>
+
+                    <p>
+                        Retrieve patient data.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="button-area">
+
+                <a
+                    href="{{ url_for('index') }}"
+                    class="button back-button"
+                >
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to Home
+
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="button verify-button"
+                >
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Verify & Extract
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 MEDPROTECT |
+        Medical Image Security using Steganography
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    const fileInput =
+        document.getElementById("stego_image");
+
+    const fileName =
+        document.getElementById("fileName");
+
+    const selectedFile =
+        document.getElementById("selectedFile");
+
+
+    fileInput.addEventListener(
+        "change",
+        function () {
+
+            if (this.files.length > 0) {
+
+                selectedFile.textContent =
+                    this.files[0].name;
+
+                fileName.style.display =
+                    "block";
+
+            } else {
+
+                selectedFile.textContent =
+                    "";
+
+                fileName.style.display =
+                    "none";
+
+            }
+
+        }
+    );
+
+</script>
+```
+
+</body>
+
+</html>
+ṇ

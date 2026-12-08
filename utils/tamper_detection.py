@@ -1,0 +1,24 @@
+import hashlib
+
+
+def calculate_hash(file_path):
+
+    sha256 = hashlib.sha256()
+
+    with open(file_path, "rb") as file:
+
+        while True:
+
+            data = file.read(4096)
+
+            if not data:
+                break
+
+            sha256.update(data)
+
+    return sha256.hexdigest()
+
+
+def compare_hashes(original_hash, uploaded_hash):
+
+    return original_hash == uploaded_hash

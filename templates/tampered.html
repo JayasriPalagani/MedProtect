@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>MEDPROTECT - Verification Failed</title>
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #eef7ff, #f8fbff);
+        color: #1f2937;
+        min-height: 100vh;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    .navbar {
+        height: 72px;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 7%;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #1261a0;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .logo i {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 28px;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #374151;
+        font-size: 15px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+        color: #1261a0;
+    }
+
+    /* ================= MAIN ================= */
+
+    .main {
+        width: 90%;
+        max-width: 850px;
+        margin: 55px auto;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .badge {
+        display: inline-block;
+        background: #fff4e5;
+        color: #c2410c;
+        padding: 8px 17px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .page-header h1 {
+        font-size: 34px;
+        color: #123b5d;
+        margin-bottom: 10px;
+    }
+
+    .page-header p {
+        color: #667085;
+        font-size: 16px;
+    }
+
+    /* ================= ERROR CARD ================= */
+
+    .error-card {
+        background: white;
+        border-radius: 20px;
+        padding: 45px 35px;
+        text-align: center;
+        box-shadow: 0 10px 35px rgba(31, 78, 121, 0.12);
+        border: 1px solid #e4edf5;
+    }
+
+    .error-icon {
+        width: 85px;
+        height: 85px;
+        margin: 0 auto 22px;
+        background: #fff1f2;
+        color: #dc2626;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+    }
+
+    .error-card h2 {
+        color: #b91c1c;
+        font-size: 25px;
+        margin-bottom: 15px;
+    }
+
+    .error-card .main-message {
+        color: #475467;
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 10px;
+    }
+
+    .error-card .sub-message {
+        color: #667085;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    /* ================= TECHNICAL MESSAGE ================= */
+
+    .technical-box {
+        margin-top: 25px;
+        padding: 16px 18px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        text-align: left;
+    }
+
+    .technical-box h3 {
+        font-size: 14px;
+        color: #475467;
+        margin-bottom: 8px;
+    }
+
+    .technical-box p {
+        font-size: 13px;
+        color: #667085;
+        line-height: 1.5;
+        word-break: break-word;
+    }
+
+    /* ================= POSSIBLE REASONS ================= */
+
+    .reasons {
+        margin-top: 25px;
+        background: #eff8ff;
+        border: 1px solid #cfe8fb;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: left;
+    }
+
+    .reasons h3 {
+        color: #123b5d;
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+    .reasons ul {
+        padding-left: 20px;
+        color: #475467;
+    }
+
+    .reasons li {
+        margin-bottom: 8px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* ================= BUTTONS ================= */
+
+    .buttons {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 23px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .primary-button {
+        background: #1261a0;
+        color: white;
+    }
+
+    .primary-button:hover {
+        background: #0d4d80;
+        transform: translateY(-2px);
+    }
+
+    .secondary-button {
+        background: #eaf4fb;
+        color: #1261a0;
+    }
+
+    .secondary-button:hover {
+        background: #d9ebf8;
+        transform: translateY(-2px);
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer {
+        background: #123b5d;
+        color: white;
+        text-align: center;
+        padding: 22px;
+        margin-top: 60px;
+    }
+
+    footer p {
+        font-size: 13px;
+        opacity: 0.9;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 700px) {
+
+        .navbar {
+            padding: 0 5%;
+        }
+
+        .nav-links {
+            gap: 12px;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+        }
+
+        .page-header h1 {
+            font-size: 27px;
+        }
+
+        .error-card {
+            padding: 30px 20px;
+        }
+
+        .buttons {
+            flex-direction: column;
+        }
+
+        .button {
+            width: 100%;
+        }
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-shield-halved"></i>
+        MEDPROTECT
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="/protect">
+            <i class="fa-solid fa-lock"></i>
+            Protect
+        </a>
+
+        <a href="/verify">
+            <i class="fa-solid fa-file-shield"></i>
+            Verify
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+    <div class="page-header">
+
+        <div class="badge">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            VERIFICATION ALERT
+        </div>
+
+        <h1>Image Verification Failed</h1>
+
+        <p>
+            MEDPROTECT could not safely verify the uploaded image.
+        </p>
+
+    </div>
+
+
+    <!-- ================= ERROR CARD ================= -->
+
+    <div class="error-card">
+
+        <div class="error-icon">
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+
+        <h2>
+            Unable to Extract Patient Data
+        </h2>
+
+        <p class="main-message">
+            The uploaded image could not be verified successfully.
+        </p>
+
+        <p class="sub-message">
+            Hidden patient information could not be safely extracted
+            from this image.
+        </p>
+
+
+        <!-- Technical error -->
+
+        {% if message %}
+
+        <div class="technical-box">
+
+            <h3>
+                <i class="fa-solid fa-circle-info"></i>
+                Verification Details
+            </h3>
+
+            <p>
+                {{ message }}
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- Possible reasons -->
+
+        <div class="reasons">
+
+            <h3>
+                <i class="fa-solid fa-lightbulb"></i>
+                Possible Reasons
+            </h3>
+
+            <ul>
+
+                <li>
+                    The uploaded image may not be a MEDPROTECT stego image.
+                </li>
+
+                <li>
+                    The image may have been modified or corrupted after
+                    the patient data was embedded.
+                </li>
+
+                <li>
+                    The hidden data may not be readable from the uploaded
+                    image.
+                </li>
+
+                <li>
+                    Make sure you upload the generated stego image rather
+                    than the original medical image.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="buttons">
+
+            <a
+                class="button primary-button"
+                href="/verify"
+            >
+                <i class="fa-solid fa-rotate-right"></i>
+                Try Another Image
+            </a>
+
+            <a
+                class="button secondary-button"
+                href="/"
+            >
+                <i class="fa-solid fa-house"></i>
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2026 MEDPROTECT |
+        Medical Image Security using Steganography
+    </p>
+
+</footer>
+```
+
+</body>
+
+</html>
+
